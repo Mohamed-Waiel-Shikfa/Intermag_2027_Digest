@@ -1,0 +1,121 @@
+% Working digest copied from the supplied Intermag template.
+% Original: ../Intermag_2027_Digest/digest-template.tex (preserved).
+\documentclass[journal,transmag]{IEEEtran}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{amssymb,amsmath}
+\input{results/numbers}
+\hyphenation{mag-netic mag-net-i-za-tion electro-perma-nent}
+
+\begin{document}
+\title{Pulse-Voltage Programming of a Compact\\Single-Block NdFeB Electropermanent Magnet}
+\author{%
+\IEEEauthorblockN{Mohamed Waiel Shikfa and Ryan Riley,~\IEEEmembership{Member,~IEEE}}
+\IEEEauthorblockA{Carnegie Mellon University in Qatar, Doha, Qatar, \texttt{\{mshikfa,rdriley\}@andrew.cmu.edu}}}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+We reverse the retained field of a single $20\times10\times5$~mm N27 NdFeB block using an 18-turn copper-foil coil and a single capacitor for the discharge. We characterize the response at \VoltageCount\ recorded charging voltages from 140 to 450~V and map the retained axial field at 12 distances for 16 settings. At intermediate voltages, the profiles are consistent with a state in which the regions near the edges of the pole face switch direction while the central region retains its original polarity. Farther away, contributions from across the block can cancel or give a field of the opposite sign. From 300~V, the field is reversed at every measured distance, and near 400~V the profile is consistent with nearly uniform saturated reversal. The energy required for reversal is greater than that needed for AlNiCo or SmCo, but is still well within reason for many applications.
+\end{abstract}
+\begin{IEEEkeywords}
+Electropermanent magnets, NdFeB magnets, pulse magnetization, programmable magnets.
+\end{IEEEkeywords}}
+\maketitle
+\pagestyle{empty}
+\thispagestyle{empty}
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\IEEEPARstart{E}{lectropermanent} magnets (EPMs) hold a magnetic state without power and change it with a brief current pulse. Existing work has focused primarily on AlNiCo~\cite{knaian2010} and SmCo~\cite{chossat2018} as the
+programmable portion of the EPM due to the relatively low energy required to reverse their polarity.
+Chen~\textit{et al.} investigated remagnetizing NdFeB magnets from motors using a 1.15~kV benchtop magnetizing
+fixture~\cite{chen2015}.
+
+While applying EPMs for modular robotics, we determined that neither AlNiCo nor SmCo has sufficient
+effective remanence for our application. As such, we investigate whether a compact winding could reverse the retained field of a single NdFeB block at a lower charging voltage. After demonstrating polarity reversal, we mapped the intermediate states to see how the reversal proceeds.
+
+Our results show that not only is it possible to reverse
+the polarity of an NdFeB block with a compact circuit, but the retained field can
+also be tuned by adjusting the charging voltage. These
+features make NdFeB a good option for EPMs in modular
+robotics.
+
+\section{Device and Measurement}
+The magnet is one N27 NdFeB block, $20\times10\times5$~mm, magnetized through its 5~mm thickness. Eighteen turns of $5\times0.2$~mm copper foil, interleaved with 0.05~mm Kapton tape, give a coil envelope of about $30\times18\times7$~mm (Fig.~\ref{fig:hardware}). A single 780~$\mu$F capacitor discharges through a thyristor H-bridge. Each diagonal pair sets one current direction.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[viewport=120 400 1000 1560,clip,height=1.15in]{figures/device_coil.jpg}\hfill
+\includegraphics[height=1.15in,trim=0 8mm 0 5.5mm,clip]
+  {figures/driver_power_stage.pdf}
+\caption{Prototype (left): the Kapton-insulated copper-foil coil wound around the NdFeB block, between two of the bridge SCRs, with its foil lead soldered to the bridge. Simplified power stage (right). Diagonal SCR pairs (Q1--Q4, CLA100E1200HB) select the current direction. C1 is a B43657C5787M057, and D1--D4 are 20A10 rectifiers. Gate drive and RC snubbers are omitted.}
+\label{fig:hardware}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/pulse_traces.pdf}
+% \vspace{-1em}
+\caption{Axial Hall field during positive pulses from the negative reset state, measured at 23.8~mm. The transient includes the field from the coil.}
+\vspace{-1.5em} % This is if we need to pull another line into page 1
+\label{fig:pulses}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/voltage_programming.pdf}
+\caption{Axial field after a positive pulse from the negative reset state. (a) Measured 0.1~s means in mT on a symmetric log color scale. Values marked $\geq$ are clipped lower bounds. (b) Estimated polarization in a center-plane slice along the 20~mm side and through the 5~mm thickness. Arrows inside the block show local polarization direction, and gray curves show the calculated field lines. The probe lies above the center.}
+\label{fig:programming}
+\end{figure*}
+
+An Allegro A1326 Hall sensor~\cite{allegro2022} measures the axial field in a 3D-printed sheath with slots every 4.2~mm, from a nominal 2.8 to 49.0~mm from the pole face. The logger samples at 40~kS/s with a nominal resolution of 0.2~mT per count.
+% For the map, we fired one positive pulse from the negative reset state then recorded a 0.1~s mean at each of the 12 slots.
+A 400~V pulse resets the magnet between runs.
+
+\section{Results}
+Fig.~\ref{fig:pulses} shows our first experiment. The Hall sensor is placed 23.8~mm from the pole face, and the EPM is pulsed at seven charging voltages from 150 to 450~V. Each trace starts near $-6$~mT, the reset state. The spike is mostly the coil's own field. After it decays, the retained field rises with voltage, crosses zero near 200~V, and levels off near $+6$~mT from 400~V, equal and opposite to its start. We take this as full reversal; lower voltages reverse the magnet only partially.
+
+One distance cannot show what a partial reversal looks like inside the block: the block may weaken uniformly, or some regions may reverse while others do not. After 200~V, the reading at 23.8~mm is almost zero ($\RefTwoHundred$~mT), as if the block were demagnetized, yet a separate reading we performed at 2.8~mm from the face is still $\NearTwoHundred$~mT.
+To better study this phenomenon, we mapped the retained field at all 12 slots after one positive pulse from the negative reset state, for 16 setpoints from 440 down to 140~V (Fig.~\ref{fig:programming}(a)).
+The map points to nonuniform reversal. From 220 to 280~V, the field keeps its original sign at the face but has reversed a few millimeters away; at 280~V it reads $-1.1$~mT at 2.8~mm and $+12$~mT at 7~mm. Close to the face, the probe mainly senses the center of the block, which still holds its original polarity while the edges have reversed. Farther away, it sees the whole block, and the two regions partly cancel. Fig.~\ref{fig:programming}(b) illustrates this: the reversed edges widen with voltage. From 300~V, the field is positive at every distance, so the reversed region dominates, but the profile keeps growing until 400~V, where it matches a uniformly reversed block at full strength.
+
+The non-uniformity of partial reversal needs to be carefully considered in applications which rely on setting the remanence to a proportion of its full strength. A partial pulse lowers the average magnetization, but the center can stay near full strength, so the field a device sees depends on its working gap. There is a potential route to spatially uniform magnetization at a chosen remanence. We propose first saturating the block, then using a \emph{sequence} of pulses to weaken the retained magnetization from the core outward toward the target. Near-zero remanence is one possible target. We have yet to test whether this sequence can achieve both desired remanence and spatial uniformity.
+
+\section{Switching Energy}
+With the feasibility of reversing NdFeB in a compact circuit verified, we now turn to analyzing the energy required.
+Following Knaian~\cite[Sec.~5.4.2]{knaian2010}, we estimate the hysteresis loss for one reversal as half the area of a symmetric hysteresis loop, scaled by the switched volume:
+\begin{equation}
+E_{\mathrm{hyst}} = \tfrac{1}{2}\mathcal{V}\oint H\,\mathrm{d}B
+\;\approx\; E_{\mathrm{rect}} = 2\mathcal{V} B_r H_{ci},
+\label{eq:loss}
+\end{equation}
+Here $\mathcal{V}$ is the switched volume, $B_r$ is remanence, and $H_{ci}$ is intrinsic coercivity. Table~\ref{tab:energy} compares this estimate with the pulse energy reported for SmCo and AlNiCo. Our pulse uses about 6 times the energy of the SmCo array and about 12{,}000 times that of the AlNiCo rod, yet 62~J per reversal remains practical for many applications.
+% capacitor energy ($CV^2/2$) or reported pulse energy for AlNiCo.
+
+\begin{table}[!t]
+\centering
+\caption{Electrical pulse energy and estimated\\ magnetic loss for one reversal}
+\label{tab:energy}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Switched material & $E_{\mathrm{pulse}}$ & $E_{\mathrm{rect}}$ & $E_{\mathrm{pulse}}/E_{\mathrm{rect}}$ \\
+\hline
+N27 NdFeB block & \NdFeBPulse~J & \NdFeBLoss~J & \NdFeBRatio \\
+SmCo array~\cite{chossat2018} & \SmCoPulse~J & \SmCoLoss~J & \SmCoRatio \\
+AlNiCo rod~\cite{knaian2010} & \AlnicoPulse~mJ & \AlnicoLoss~mJ & \AlnicoRatio \\
+\hline
+\end{tabular}
+\vspace{-1em}
+\end{table}
+
+\section{Conclusion}
+A compact foil winding and a single capacitor discharge reverse the retained field of an NdFeB block. Intermediate pulses reveal how that reversal develops. The field can reverse farther from the pole while the region near the center still contributes strongly in the original direction. For a connector, the working gap can therefore matter when choosing a pulse to cancel or reverse the field.
+
+Next, we plan to repeat the experiment with an N52 block of the same dimensions. Its specified minimum intrinsic coercivity is close to that of N27 (875 versus 955~kA/m), while its specified minimum remanence is about 40\% higher (1.43 versus 1.03~T)~\cite{eclipse_n27}. We will test whether the same winding and driver can reverse the N52 block at comparable charging voltages.
+
+\vspace{-1em}
+
+\bibliographystyle{IEEEtran}
+\bibliography{digest-refs}
+\end{document}
